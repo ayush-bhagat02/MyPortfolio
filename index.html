@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DevFolio | Personal Portfolio</title>
+    <!-- Inter Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#eef2ff',
+                            100: '#e0e7ff',
+                            400: '#818cf8',
+                            500: '#6366f1',
+                            600: '#4f46e5',
+                            700: '#4338ca',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body
+    class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased transition-colors duration-300">
+
+    <!-- 1. Sticky Navigation Bar -->
+    <header
+        class="fixed top-0 inset-x-0 z-50 bg-white/85 dark:bg-slate-950/85 backdrop-blur-md border-b border-slate-200/70 dark:border-slate-800/70">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <!-- Brand Logo -->
+            <a href="#home" data-route="home"
+                class="nav-link text-lg font-extrabold tracking-tight text-slate-900 dark:text-white flex items-center gap-2">
+                <span
+                    class="w-8 h-8 rounded-lg bg-gradient-to-tr from-brand-600 to-blue-500 text-white flex items-center justify-center text-sm shadow-sm">AB</span>
+                <span>Ayush Bhagat<span class="text-brand-600 dark:text-brand-400">.</span></span>
+            </a>
+
+
+            <!------------- Desktop Navigation ------------->
+            <!------------- Desktop Navigation ------------->
+            <!------------- Desktop Navigation ------------->
+
+
+            <nav class="hidden md:flex items-center gap-6 lg:gap-7">
+                <a href="#home" data-route="home" data-section="home"
+                    class="nav-link text-sm font-medium text-slate-600 hover:text-brand-600 dark:text-slate-300 dark:hover:text-brand-400 transition-colors">Home</a>
+                <a href="#about" data-route="home" data-section="about"
+                    class="nav-link text-sm font-medium text-slate-600 hover:text-brand-600 dark:text-slate-300 dark:hover:text-brand-400 transition-colors">About</a>
+                <a href="#skills" data-route="home" data-section="skills"
+                    class="nav-link text-sm font-medium text-slate-600 hover:text-brand-600 dark:text-slate-300 dark:hover:text-brand-400 transition-colors">Skills</a>
+                <a href="#projects" data-route="home" data-section="projects"
+                    class="nav-link text-sm font-medium text-slate-600 hover:text-brand-600 dark:text-slate-300 dark:hover:text-brand-400 transition-colors">Projects</a>
+                <a href="#resume" data-route="resume"
+                    class="nav-link text-sm font-medium text-slate-600 hover:text-brand-600 dark:text-slate-300 dark:hover:text-brand-400 transition-colors">Resume</a>
+                <a href="#blog" data-route="blog"
+                    class="nav-link text-sm font-medium text-slate-600 hover:text-brand-600 dark:text-slate-300 dark:hover:text-brand-400 transition-colors">Blog</a>
+                <a href="#contact" data-route="home" data-section="contact"
+                    class="nav-link text-sm font-medium text-slate-600 hover:text-brand-600 dark:text-slate-300 dark:hover:text-brand-400 transition-colors">Contact</a>
+
+
+
+                <!-- Dark/Light Theme Toggle -->
+                <!-- Dark/Light Theme Toggle -->
+                <!-- Dark/Light Theme Toggle -->
+
+
+                <button id="theme-toggle" type="button" aria-label="Toggle Dark Mode"
+                    class="p-2 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 transition-colors">
+                    <svg id="theme-icon-sun" class="w-4 h-4 hidden" fill="none" stroke="currentColor"
+                        viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z">
+                        </path>
+                    </svg>
+                    <svg id="theme-icon-moon" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z">
+                        </path>
+                    </svg>
+                </button>
+            </nav>
+
+
+            <!-- Mobile Controls -->
+            <!-- Mobile Controls -->
+            <!-- Mobile Controls -->
+
+
+            <div class="flex items-center gap-2 md:hidden">
+                <button id="theme-toggle-mobile" type="button" aria-label="Toggle Dark Mode"
+                    class="p-2 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z">
+                        </path>
+                    </svg>
+                </button>
+                <button id="mobile-menu-btn" type="button" aria-label="Open menu"
+                    class="p-2 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Menu -->
+        <!-- Mobile Dropdown Menu -->
+        <!-- Mobile Dropdown Menu -->
+
+
+        <div id="mobile-menu"
+            class="hidden md:hidden bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800">
+            <div class="px-4 py-3 space-y-1">
+                <a href="#home" data-route="home" data-section="home"
+                    class="mobile-link nav-link block px-3 py-2 rounded-lg text-base font-medium text-slate-700 hover:bg-slate-100 dark:text-slate-200 dark:hover:bg-slate-800">Home</a>
+                <a href="#about" data-route="home" data-section="about"
+                    class="mobile-link nav-link block px-3 py-2 rounded-lg text-base font-medium text-slate-700 hover:bg-slate-100 dark:text-slate-200 dark:hover:bg-slate-800">About</a>
+                <a href="#skills" data-route="home" data-section="skills"
+                    class="mobile-link nav-link block px-3 py-2 rounded-lg text-base font-medium text-slate-700 hover:bg-slate-100 dark:text-slate-200 dark:hover:bg-slate-800">Skills</a>
+                <a href="#projects" data-route="home" data-section="projects"
+                    class="mobile-link nav-link block px-3 py-2 rounded-lg text-base font-medium text-slate-700 hover:bg-slate-100 dark:text-slate-200 dark:hover:bg-slate-800">Projects</a>
+                <a href="#resume" data-route="resume"
+                    class="mobile-link nav-link block px-3 py-2 rounded-lg text-base font-medium text-slate-700 hover:bg-slate-100 dark:text-slate-200 dark:hover:bg-slate-800">Resume</a>
+                <a href="#blog" data-route="blog"
+                    class="mobile-link nav-link block px-3 py-2 rounded-lg text-base font-medium text-slate-700 hover:bg-slate-100 dark:text-slate-200 dark:hover:bg-slate-800">Blog</a>
+                <a href="#contact" data-route="home" data-section="contact"
+                    class="mobile-link nav-link block px-3 py-2 rounded-lg text-base font-medium text-slate-700 hover:bg-slate-100 dark:text-slate-200 dark:hover:bg-slate-800">Contact</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="pt-16 min-h-screen">
+
+        <!-- ========================================================= -->
+        <!-- VIEW 1: HOME VIEW (Main Portfolio Page)                   -->
+        <!-- ========================================================= -->
+
+        <div id="home-view" class="view-section">
+
+            <!-- Hero Section (With Compact Small Profile Avatar) -->
+            <section id="home" class="px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
+                <div class="max-w-4xl mx-auto">
+                    <!-- Compact Header Row: Small Avatar + Availability Badge -->
+                    <div
+                        class="flex flex-col sm:flex-row items-center sm:items-center gap-5 mb-6 text-center sm:text-left">
+                        <!-- Small Circular Profile Picture (w-24 h-24 / max 112px) -->
+                        <div class="flex-shrink-0">
+                            <img src="img1.jpg" alt="Profile Photo"
+                                class="w-24 h-24 sm:w-28 sm:h-28 rounded-full object-cover border-2 border-white dark:border-slate-800 shadow-md ring-2 ring-brand-500/20"
+                                onerror="this.onerror=null; this.src='https://placehold.co/200x200/4f46e5/ffffff?text=Pic';" />
+                        </div>
+
+                        <div>
+                            <div
+                                class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-50 dark:bg-brand-500/10 border border-brand-100 dark:border-brand-500/20 text-brand-600 dark:text-brand-400 text-xs font-medium mb-2.5">
+                                <span class="relative flex h-2 w-2">
+                                    <span
+                                        class="animate-ping absolute inline-flex h-full w-full rounded-full bg-brand-400 opacity-75"></span>
+                                    <span class="relative inline-flex rounded-full h-2 w-2 bg-brand-500"></span>
+                                </span>
+                                Open to internships & collaborations
+                            </div>
+                            <h1
+                                class="text-3xl sm:text-5xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-tight">
+                                Hi, I'm <span
+                                    class="text-transparent bg-clip-text bg-gradient-to-r from-brand-600 to-blue-500 dark:from-brand-400 dark:to-blue-400">Ayush
+                                    Bhagat</span>
+                            </h1>
+                            <p class="text-base sm:text-lg font-medium text-slate-600 dark:text-slate-300 mt-1">
+                                Full-Stack Web Developer, Data Science & Cybersecurity Enthusiast
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Intro Subtext -->
+                    <!-- Intro Subtext -->
+                    <!-- Intro Subtext -->
+
+                    <p
+                        class="text-base sm:text-lg text-slate-600 dark:text-slate-400 max-w-2xl text-center sm:text-left mx-auto sm:mx-0 mb-8 leading-relaxed">
+                        Aspiring Web Developer & Tech Learner dipping my toes into Data Science and Cybersecurity. I
+                        build responsive, user-friendly web projects while exploring how data drives decisions and how
+                        security keeps them safe. Constantly learning, building, and growing one line of code at a time!
+                    </p>
+
+
+                    <!-- Action Buttons -->
+                    <!-- Action Buttons -->
+                    <!-- Action Buttons -->
+
+
+                    <div class="flex flex-wrap items-center justify-center sm:justify-start gap-3">
+                        <a href="#projects" data-route="home" data-section="projects"
+                            class="nav-link px-6 py-3 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-sm font-semibold shadow-md shadow-brand-500/25 transition-all hover:-translate-y-0.5">
+                            View Projects
+                        </a>
+                        <a href="#resume" data-route="resume"
+                            class="nav-link px-6 py-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 hover:border-brand-500 dark:hover:border-brand-500 text-slate-800 dark:text-slate-200 text-sm font-semibold transition-all hover:-translate-y-0.5">
+                            Open Resume &rarr;
+                        </a>
+                        <a href="#blog" data-route="blog"
+                            class="nav-link px-6 py-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 hover:border-brand-500 dark:hover:border-brand-500 text-slate-800 dark:text-slate-200 text-sm font-semibold transition-all hover:-translate-y-0.5">
+                            Read Blog &rarr;
+                        </a>
+                    </div>
+                </div>
+            </section>
+
+
+            <!-- About Section -->
+            <!-- About Section -->
+            <!-- About Section -->
+
+
+            <section id="about"
+                class="py-16 px-4 sm:px-6 lg:px-8 bg-white dark:bg-slate-900/50 border-y border-slate-200/60 dark:border-slate-800/60">
+                <div class="max-w-4xl mx-auto">
+                    <h2 class="text-xs font-bold uppercase tracking-widest text-brand-600 dark:text-brand-400 mb-2">
+                        About Me</h2>
+                    <h3 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white mb-6">Passionate about
+                        building for the web</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-8 items-start">
+                        <div
+                            class="md:col-span-2 text-slate-600 dark:text-slate-400 space-y-4 leading-relaxed text-sm sm:text-base">
+                            <p>
+                                I’m a curious tech enthusiast and learner exploring the worlds of Web Development, Data
+                                Science, and Cybersecurity.
+
+                                Currently building my foundation, I love crafting clean, responsive websites while
+                                learning how to analyze data patterns and secure digital spaces. I believe great web
+                                applications should be fast, data-driven, and built securely from the ground up. <br>
+
+                                As a beginner on this path, I spend my days coding personal projects, experimenting with
+                                new tools, and learning something new every day. I’m eager to build, grow, and
+                                collaborate on exciting ideas!
+
+                            </p>
+                            <p>
+                                When I'm not coding or studying, you’ll find me:
+                                <br>
+                                > 💻 Experimenting with frontend layouts and responsive designs
+                                <br>
+                                > 📊 Analyzing dataset basics and learning python libraries
+                                <br>
+                                > 🔒 Exploring cybersecurity labs and fundamental network security
+                                <br>
+                                > ☕ Practicing DSA
+                            </p>
+                        </div>
+                        <div
+                            class="bg-slate-50 dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 space-y-3 text-sm">
+                            <div class="flex justify-between">
+                                <span class="text-slate-500 dark:text-slate-400">Location</span>
+                                <span class="font-medium text-slate-900 dark:text-white">East Champaran, India</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-slate-500 dark:text-slate-400">Degree</span>
+                                <span class="font-medium text-slate-900 dark:text-white">B.Tech CSE</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-slate-500 dark:text-slate-400">Availability</span>
+                                <span class="font-medium text-emerald-600 dark:text-emerald-400">Open to Work</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Skills Section -->
+            <!-- Skills Section -->
+            <!-- Skills Section -->
+
+            <section id="skills" class="py-16 px-4 sm:px-6 lg:px-8">
+                <div class="max-w-4xl mx-auto">
+                    <h2 class="text-xs font-bold uppercase tracking-widest text-brand-600 dark:text-brand-400 mb-2">
+                        Skills</h2>
+                    <h3 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white mb-8">Technologies I work
+                        with</h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                        <div
+                            class="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800">
+                            <h4 class="font-bold text-slate-900 dark:text-white mb-3">Frontend</h4>
+                            <div class="flex flex-wrap gap-2">
+                                <span
+                                    class="px-2.5 py-1 text-xs font-medium rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">HTML5</span>
+                                <span
+                                    class="px-2.5 py-1 text-xs font-medium rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">CSS3</span>
+                                <span
+                                    class="px-2.5 py-1 text-xs font-medium rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">JavaScript
+                                    (ES6+)</span>
+                                <span
+                                    class="px-2.5 py-1 text-xs font-medium rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">React.js</span>
+                                <span
+                                    class="px-2.5 py-1 text-xs font-medium rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Tailwind
+                                    CSS</span>
+                            </div>
+                        </div>
+                        <div
+                            class="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800">
+                            <h4 class="font-bold text-slate-900 dark:text-white mb-3">Backend & DB</h4>
+                            <div class="flex flex-wrap gap-2">
+                                <span
+                                    class="px-2.5 py-1 text-xs font-medium rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Node.js</span>
+                                <!-- <span
+                                    class="px-2.5 py-1 text-xs font-medium rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Express.js</span> -->
+                                <span
+                                    class="px-2.5 py-1 text-xs font-medium rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">MongoDB</span>
+                                <span
+                                    class="px-2.5 py-1 text-xs font-medium rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">MySQL</span>
+                                <!-- <span
+                                    class="px-2.5 py-1 text-xs font-medium rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">REST
+                                    APIs</span> -->
+                            </div>
+                        </div>
+                        <div
+                            class="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800">
+                            <h4 class="font-bold text-slate-900 dark:text-white mb-3">Tools & Core</h4>
+                            <div class="flex flex-wrap gap-2">
+                                <span
+                                    class="px-2.5 py-1 text-xs font-medium rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Git
+                                    & GitHub</span>
+                                <span
+                                    class="px-2.5 py-1 text-xs font-medium rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">VS
+                                    Code</span>
+                                <span
+                                    class="px-2.5 py-1 text-xs font-medium rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Java
+                                    / DSA</span>
+                                <span
+                                    class="px-2.5 py-1 text-xs font-medium rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">C</span>
+                                <span
+                                    class="px-2.5 py-1 text-xs font-medium rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Python</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Projects Section -->
+            <!-- Projects Section -->
+            <!-- Projects Section -->
+
+            <section id="projects"
+                class="py-16 px-4 sm:px-6 lg:px-8 bg-white dark:bg-slate-900/50 border-y border-slate-200/60 dark:border-slate-800/60">
+                <div class="max-w-4xl mx-auto">
+                    <h2 class="text-xs font-bold uppercase tracking-widest text-brand-600 dark:text-brand-400 mb-2">
+                        Projects</h2>
+                    <h3 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white mb-8">Featured Work</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <article
+                            class="bg-slate-50 dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 flex flex-col">
+                            <span class="text-xs font-semibold text-brand-600 dark:text-brand-400 mb-2">Full-Stack
+                                App</span>
+                            <h4 class="text-lg font-bold text-slate-900 dark:text-white mb-2">TaskFlow Manager</h4>
+                            <p class="text-sm text-slate-600 dark:text-slate-400 mb-4 flex-1">
+                                Responsive task & productivity tracker with categories, priority tags, dark mode, and
+                                localStorage persistence.
+                            </p>
+                            <div class="flex flex-wrap gap-2 mb-4">
+                                <span
+                                    class="px-2 py-0.5 text-xs rounded bg-slate-200/70 dark:bg-slate-800 text-slate-700 dark:text-slate-300">React</span>
+                                <span
+                                    class="px-2 py-0.5 text-xs rounded bg-slate-200/70 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Tailwind</span>
+                            </div>
+                            <div class="flex gap-4 text-sm font-semibold">
+                                <a href="#" class="text-brand-600 dark:text-brand-400 hover:underline">Live Demo
+                                    &rarr;</a>
+                                <a href="#" class="text-slate-600 dark:text-slate-400 hover:underline">GitHub</a>
+                            </div>
+                        </article>
+                        <article
+                            class="bg-slate-50 dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 flex flex-col">
+                            <span class="text-xs font-semibold text-blue-600 dark:text-blue-400 mb-2">Web Utility</span>
+                            <h4 class="text-lg font-bold text-slate-900 dark:text-white mb-2">WeatherNow Dashboard</h4>
+                            <p class="text-sm text-slate-600 dark:text-slate-400 mb-4 flex-1">
+                                Real-time weather forecast application fetching live API data with clean hourly cards
+                                and city search.
+                            </p>
+                            <div class="flex flex-wrap gap-2 mb-4">
+                                <span
+                                    class="px-2 py-0.5 text-xs rounded bg-slate-200/70 dark:bg-slate-800 text-slate-700 dark:text-slate-300">JavaScript</span>
+                                <span
+                                    class="px-2 py-0.5 text-xs rounded bg-slate-200/70 dark:bg-slate-800 text-slate-700 dark:text-slate-300">REST
+                                    API</span>
+                            </div>
+                            <div class="flex gap-4 text-sm font-semibold">
+                                <a href="#" class="text-brand-600 dark:text-brand-400 hover:underline">Live Demo
+                                    &rarr;</a>
+                                <a href="#" class="text-slate-600 dark:text-slate-400 hover:underline">GitHub</a>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Quick Teaser Cards for Dedicated Resume & Blog Pages -->
+            <!-- Quick Teaser Cards for Dedicated Resume & Blog Pages -->
+            <!-- Quick Teaser Cards for Dedicated Resume & Blog Pages -->
+
+            <section class="py-16 px-4 sm:px-6 lg:px-8">
+                <div class="max-w-4xl mx-auto">
+                    <h2 class="text-xs font-bold uppercase tracking-widest text-brand-600 dark:text-brand-400 mb-2">
+                        Explore More</h2>
+                    <h3 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white mb-8">Resume & Blog Pages
+                    </h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+
+                        <!----------------- Resume Teaser Card ---------------->
+                        <!----------------- Resume Teaser Card ---------------->
+                        <!------------------ Resume Teaser Card------------- -->
+                        <!------------------ Resume Teaser Card ---------------->
+
+
+                        <div
+                            class="group bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 hover:border-brand-500 dark:hover:border-brand-500 transition-all shadow-sm">
+                            <div
+                                class="w-10 h-10 rounded-xl bg-brand-50 dark:bg-brand-500/10 text-brand-600 dark:text-brand-400 flex items-center justify-center mb-4">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z">
+                                    </path>
+                                </svg>
+                            </div>
+                            <h4 class="text-lg font-bold text-slate-900 dark:text-white mb-2">Curriculum Vitae / Resume
+                            </h4>
+                            <p class="text-sm text-slate-600 dark:text-slate-400 mb-5">
+                                View & Download my Resume/CV
+                            </p>
+                            <a href="#resume" data-route="resume"
+                                class="nav-link inline-flex items-center gap-2 text-sm font-semibold text-brand-600 dark:text-brand-400 group-hover:underline">
+                                Open Dedicated Resume Page
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
+                                </svg>
+                            </a>
+                        </div>
+
+                        <!----------------------- Blog Teaser Card --------------------->
+                        <!----------------------- Blog Teaser Card --------------------->
+                        <!----------------------- Blog Teaser Card --------------------->
+
+                        <div
+                            class="group bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 hover:border-blue-500 dark:hover:border-blue-500 transition-all shadow-sm">
+                            <div
+                                class="w-10 h-10 rounded-xl bg-blue-50 dark:bg-blue-500/10 text-blue-600 dark:text-blue-400 flex items-center justify-center mb-4">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z">
+                                    </path>
+                                </svg>
+                            </div>
+                            <h4 class="text-lg font-bold text-slate-900 dark:text-white mb-2">Tech Blog & Articles</h4>
+                            <p class="text-sm text-slate-600 dark:text-slate-400 mb-5">
+                                Blogs written by me on various topics including web development, data science and
+                                cybersecurity.
+                            </p>
+                            <a href="#blog" data-route="blog"
+                                class="nav-link inline-flex items-center gap-2 text-sm font-semibold text-blue-600 dark:text-blue-400 group-hover:underline">
+                                Open Dedicated Blog Page
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-------------- Contact Section -------------------->
+            <!-------------- Contact Section -------------------->
+            <!-------------- Contact Section -------------------->
+
+            <section id="contact"
+                class="py-16 px-4 sm:px-6 lg:px-8 bg-white dark:bg-slate-900/50 border-t border-slate-200/60 dark:border-slate-800/60">
+                <div class="max-w-2xl mx-auto">
+                    <div class="text-center mb-10">
+                        <h2 class="text-xs font-bold uppercase tracking-widest text-brand-600 dark:text-brand-400 mb-2">
+                            Contact</h2>
+                        <h3 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white mb-2">Get In Touch</h3>
+                        <p class="text-sm text-slate-600 dark:text-slate-400">Send message regarding any query or
+                            internship.</p>
+                    </div>
+
+                    <!-- Inline Form Feedback -->
+                    <div id="form-feedback"
+                        class="hidden mb-6 p-4 rounded-xl bg-emerald-50 dark:bg-emerald-500/10 border border-emerald-200 dark:border-emerald-500/20 text-emerald-700 dark:text-emerald-300 text-sm flex items-center justify-between">
+                        <span>Thank you! Your message has been received.</span>
+                        <button type="button" id="close-feedback"
+                            class="font-bold px-2 hover:opacity-75">&times;</button>
+                    </div>
+
+                    <form id="contact-form" class="space-y-4">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label for="name"
+                                    class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Name</label>
+                                <input id="name" name="name" type="text" required placeholder="Your name" autocomplete="name"
+                                    class="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-brand-500 text-sm">
+                            </div>
+                            <div>
+                                <label for="email"
+                                    class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Email</label>
+                                <input id="email" name="email" type="email" required placeholder="you@example.com"
+                                    autocomplete="email"
+                                    class="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-brand-500 text-sm">
+                            </div>
+                        </div>
+                        <div>
+                            <label for="message"
+                                class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Message</label>
+                            <textarea id="message" name="message" rows="4" required placeholder="Write your message..."
+                                class="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-brand-500 text-sm"></textarea>
+                        </div>
+                        <button type="submit"
+                            class="w-full py-3 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-semibold text-sm shadow-md shadow-brand-500/20 transition-all">
+                            Send Message
+                        </button>
+                    </form>
+                </div>
+            </section>
+        </div>
+
+        <!-- ========================================================= -->
+        <!-- VIEW 2: DEDICATED RESUME PAGE (Full Printable View)       -->
+        <!-- ========================================================= -->
+
+
+        <div id="resume-view" class="view-section hidden px-4 sm:px-6 lg:px-8 py-10">
+            <div class="max-w-4xl mx-auto">
+                <!-- Top Action Bar -->
+                <div class="no-print flex flex-wrap items-center justify-between gap-4 mb-6">
+                    <a href="#home" data-route="home"
+                        class="nav-link inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-sm font-medium text-slate-700 dark:text-slate-200 hover:border-brand-500 transition-colors">
+                        &larr; Back to Home
+                    </a>
+                    <button type="button" id="print-resume-btn"
+                        class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-sm font-semibold shadow-md shadow-brand-500/20 transition-all">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z">
+                            </path>
+                        </svg>
+                        Download / Print Resume
+                    </button>
+                </div>
+
+
+                <!-------------------- Printable Resume Paper ------------------>
+                <!-------------------- Printable Resume Paper ------------------>
+                <!-------------------- Printable Resume Paper ------------------>
+
+
+                <article id="resume-paper"
+                    class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-lg p-6 sm:p-10 space-y-8">
+                    <!-- Resume Header -->
+                    <div
+                        class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-200 dark:border-slate-800 pb-6">
+                        <div>
+                            <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">Ayush Bhagat
+                            </h1>
+                            <p class="text-sm sm:text-base font-medium text-brand-600 dark:text-brand-400"> Full-Stack
+                                Web Developer, Data Science & Cybersecurity Enthusiast
+                            </p>
+                        </div>
+                        <div class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 space-y-1 sm:text-right">
+                            <p>East Champaran, Bihar, India</p>
+                            <p><a href="mailto:bhagataayush2k5@gmail.com">bhagataayush2k5@gmail.com</a></p>
+                            <p><a href="https://github.com/ayush-bhagat02">GitHub</a> &bull; <a
+                                    href="https://www.linkedin.com/in/ayush-bhagat-7512142b0/">LinkidIn</a></p>
+                        </div>
+                    </div>
+
+                    <!-- Summary -->
+                    <div>
+                        <h2 class="text-xs font-bold uppercase tracking-widest text-brand-600 dark:text-brand-400 mb-2">
+                            Professional Summary</h2>
+                        <p class="text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+                            Computer Science and Engineering student with a Diploma in CSE and currently pursuing B.Tech
+                            through lateral
+                            entry. Possess a strong foundation in computer systems, networking, databases, programming
+                            and technical troubleshooting. Experienced in student coordination and technical community
+                            engagement as a
+                            Student Placement
+                            Coordinator and GeeksforGeeks Campus Mantri. Demonstrates strong problem-solving,
+                            communication and team
+                            work abilities. Seeking an opportunity to apply technical knowledge and interpersonal skills
+                            while contributing to
+                            user assistance and technical support operations.
+                        </p>
+                    </div>
+
+                    <!-- Education -->
+                    <div>
+                        <h2 class="text-xs font-bold uppercase tracking-widest text-brand-600 dark:text-brand-400 mb-3">
+                            Education</h2>
+                        <div class="space-y-4">
+                            <div class="flex flex-col sm:flex-row sm:justify-between gap-1">
+                                <div>
+                                    <h3 class="text-sm font-bold text-slate-900 dark:text-white">B.Tech in Computer
+                                        Science & Engineering</h3>
+                                    <p class="text-sm text-slate-600 dark:text-slate-400">Bihar Engineering University
+                                        (BEU), Patna</p>
+                                    <p class="text-sm text-slate-600 dark:text-slate-400">CGPA : 8.68
+                                    </p>
+                                </div>
+                                <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">2025 – 2028
+                                    (Expected)</span>
+                            </div>
+                            <div class="flex flex-col sm:flex-row sm:justify-between gap-1">
+                                <div>
+                                    <h3 class="text-sm font-bold text-slate-900 dark:text-white">Diploma in Computer
+                                        Science & Engineering</h3>
+                                    <p class="text-sm text-slate-600 dark:text-slate-400">Government Polytechnic,
+                                        Muzaffarpur
+                                    </p>
+                                    <p class="text-sm text-slate-600 dark:text-slate-400">CGPA : 8.68
+                                    </p>
+                                </div>
+                                <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">2022 –
+                                    2025</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Technical Skills -->
+                    <div>
+                        <h2 class="text-xs font-bold uppercase tracking-widest text-brand-600 dark:text-brand-400 mb-3">
+                            Technical Skills</h2>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
+                            <p><strong class="text-slate-900 dark:text-white">Languages:</strong> <span
+                                    class="text-slate-600 dark:text-slate-400">JavaScript (ES6+), C, Python, Java,
+                                    SQL</span></p>
+                            <p><strong class="text-slate-900 dark:text-white">Frontend:</strong> <span
+                                    class="text-slate-600 dark:text-slate-400">HTML5, CSS3, React.js, Tailwind
+                                    CSS</span></p>
+                            <p><strong class="text-slate-900 dark:text-white">Backend:</strong> <span
+                                    class="text-slate-600 dark:text-slate-400">Node.js, REST APIs</span></p>
+                            <p><strong class="text-slate-900 dark:text-white">Tools & DB:</strong> <span
+                                    class="text-slate-600 dark:text-slate-400">Git, GitHub, MongoDB, MySQL, VS
+                                    Code</span></p>
+                        </div>
+                    </div>
+
+                    <!-- Projects -->
+                    <div>
+                        <h2 class="text-xs font-bold uppercase tracking-widest text-brand-600 dark:text-brand-400 mb-3">
+                            Projects</h2>
+                        <div class="space-y-4">
+                            <div>
+                                <div class="flex justify-between items-baseline">
+                                    <h3 class="text-sm font-bold text-slate-900 dark:text-white">TaskFlow Manager</h3>
+                                    <span class="text-xs text-slate-500 dark:text-slate-400">React &bull; Tailwind
+                                        CSS</span>
+                                </div>
+                                <ul
+                                    class="list-disc list-inside text-sm text-slate-600 dark:text-slate-400 mt-1 space-y-1">
+                                    <li>Built a responsive productivity app with task categorization, dark mode, and
+                                        localStorage persistence.</li>
+                                    <li>Designed an accessible UI with keyboard shortcuts and clean visual hierarchy.
+                                    </li>
+                                </ul>
+                            </div>
+                            <div>
+                                <div class="flex justify-between items-baseline">
+                                    <h3 class="text-sm font-bold text-slate-900 dark:text-white">WeatherNow Dashboard
+                                    </h3>
+                                    <span class="text-xs text-slate-500 dark:text-slate-400">JavaScript &bull; REST
+                                        API</span>
+                                </div>
+                                <ul
+                                    class="list-disc list-inside text-sm text-slate-600 dark:text-slate-400 mt-1 space-y-1">
+                                    <li>Integrated live weather API to display current conditions and hourly forecasts
+                                        with instant search.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Experience / Internships -->
+                    <div>
+                        <h2 class="text-xs font-bold uppercase tracking-widest text-brand-600 dark:text-brand-400 mb-3">
+                            Experience & Internships</h2>
+                        <div class="flex flex-col sm:flex-row sm:justify-between gap-1 mb-1">
+                            <h3 class="text-sm font-bold text-slate-900 dark:text-white">Web Development Intern /
+                                Freelancer</h3>
+                            <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">2025 – Present</span>
+                        </div>
+                        <ul class="list-disc list-inside text-sm text-slate-600 dark:text-slate-400 space-y-1">
+                            <li>Developed responsive portfolio and landing pages using modern HTML, Tailwind CSS, and
+                                JavaScript.</li>
+                            <li>Collaborated with peers in college coding club sprints and open-source contributions.
+                            </li>
+                        </ul>
+                    </div>
+                </article>
+            </div>
+        </div>
+
+        <!-- ========================================================= -->
+        <!-- VIEW 3: DEDICATED BLOG PAGE (Listing + Inline Reader)     -->
+        <!-- ========================================================= -->
+        <div id="blog-view" class="view-section hidden px-4 sm:px-6 lg:px-8 py-10">
+            <div class="max-w-4xl mx-auto">
+
+                <!-- Blog Listing State -->
+                <div id="blog-list-container">
+                    <div class="flex flex-wrap items-center justify-between gap-4 mb-8">
+                        <div>
+                            <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">Blog &
+                                Articles</h1>
+                            <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">Blogs written by me on various
+                                topics including web development, data science and cybersecurity.</p>
+                        </div>
+                        <a href="#home" data-route="home"
+                            class="nav-link inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-sm font-medium text-slate-700 dark:text-slate-200 hover:border-brand-500 transition-colors">
+                            &larr; Back to Home
+                        </a>
+                    </div>
+
+                    <!-- Dynamic Blog Cards Grid -->
+                    <div id="blog-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
+                </div>
+
+                <!-- Blog Inline Article Reader State -->
+                <article id="blog-reader-container"
+                    class="hidden bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-lg p-6 sm:p-10">
+                    <button type="button" id="back-to-blog-btn"
+                        class="inline-flex items-center gap-2 text-sm font-semibold text-brand-600 dark:text-brand-400 hover:underline mb-6">
+                        &larr; Back to Blog
+                    </button>
+                    <div class="flex items-center gap-3 text-xs mb-3">
+                        <span id="reader-category"
+                            class="px-2.5 py-1 rounded-full font-semibold bg-brand-100 text-brand-700 dark:bg-brand-500/20 dark:text-brand-300">Category</span>
+                        <span id="reader-meta" class="text-slate-500 dark:text-slate-400">Date &bull; Read time</span>
+                    </div>
+                    <h2 id="reader-title"
+                        class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white mb-6 leading-tight">
+                    </h2>
+                    <div id="reader-content"
+                        class="text-slate-700 dark:text-slate-300 space-y-4 leading-relaxed text-sm sm:text-base"></div>
+                </article>
+
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="py-8 px-4 border-t border-slate-200 dark:border-slate-800 text-center">
+        <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+            &copy; <span id="year">2026</span> Ayush Bhagat. Built with Tailwind CSS.
+        </p>
+    </footer>
+
+    <!-- Minimal JavaScript for Theme, Mobile Menu, SPA Hash Routing, Resume Print, and Blog Reader -->
+    <script src="script.js"></script>
+</body>
+
+</html>

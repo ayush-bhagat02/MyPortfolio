@@ -1,0 +1,46 @@
+/* Smooth view fade-in animation */
+        .view-section {
+            animation: fadeIn 0.28s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(8px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Print-friendly styles for Resume View */
+        @media print {
+            body {
+                background: #ffffff !important;
+                color: #0f172a !important;
+            }
+
+            header,
+            footer,
+            .no-print {
+                display: none !important;
+            }
+
+            main {
+                padding-top: 0 !important;
+            }
+
+            #resume-view {
+                display: block !important;
+                padding: 0 !important;
+            }
+
+            #resume-paper {
+                box-shadow: none !important;
+                border: none !important;
+                padding: 0 !important;
+                max-width: 100% !important;
+            }
+        }
